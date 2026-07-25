@@ -1,0 +1,41 @@
+# Secrets / credentials - never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.age
+credentials.json
+secrets.json
+.secrets/
+
+# Raw scan evidence (keep the redacted report, not the raw findings)
+*.nmap
+*.gnmap
+*.xml
+testssl-*.txt
+*.raw
+evidence-raw/
+
+# LaTeX build artifacts (keep .tex + final .pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.idea/
+.vscode/
