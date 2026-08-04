@@ -30,13 +30,16 @@ findings legible; enough is removed that nothing here aids an attacker.
 
 ## The report
 
-**[NetFRAME-Security-Assessment.pdf](NetFRAME-Security-Assessment.pdf)**
+This page **is** the report. It covers engagement and authorization, scope and methodology,
+the findings register with lifecycle status, analysis approach, positive controls confirmed,
+coverage gaps, and a tiered remediation roadmap.
 
-Sections: engagement and authorization, scope and methodology, attack chains, findings register
-(summary plus per-finding detail for the high-severity items), positive controls confirmed, and a
-tiered remediation roadmap.
-
-The summary below is drawn from that report so the substance is readable without opening the PDF.
+> **On the PDF edition.** A compiled PDF was previously published here. It has been withdrawn
+> while the HIGH-severity items are being remediated, because it contained step-by-step chain
+> walkthroughs that this page now deliberately summarises instead. Withdrawing it was preferred
+> over shipping a PDF that contradicts the current page. A regenerated edition will be reissued
+> from the private master, through the same compile-time redaction gate, once remediation is
+> complete. Nothing in the findings register was removed.
 
 ---
 
@@ -52,83 +55,72 @@ The summary below is drawn from that report so the substance is readable without
 | Date | 2026-07-13 |
 
 **Headline.** No inbound Internet exposure and no critical, Internet-exploitable exposure was
-identified. The risk is internal: four HIGH-severity findings that chain together.
+identified. The risk is internal: four HIGH-severity findings that chain together. Each finding
+carries a lifecycle status below, so a reader can see what has since been remediated, what is
+scheduled, and what remains open.
 
 ## Findings register
 
-| ID | Sev | Conf | Finding |
-|---|---|---|---|
-| F-001 | HIGH | Confirmed | Untrusted IoT/printer/mobile devices share Layer 2 with the management VLAN |
-| F-003 | HIGH | Confirmed | Admin workstation exposes cleartext FTP, end-of-life SMB, and NFS on that segment |
-| F-006 | HIGH | Confirmed | Unencrypted SSH keys granting cluster-wide root and commit signing |
-| K8S-01 | HIGH | Confirmed | Private container registry is anonymous (no authentication) |
-| VIRT-01 | MED | Confirmed | Hypervisor datacenter/node firewall fully disabled |
-| VIRT-02 | MED | Confirmed | Hypervisor management API bound to all interfaces |
-| VIRT-03 | MED | Confirmed | Sole cluster admin is a shared superuser with no 2FA |
-| NET-01 | MED | Probable | OOB/BMC VLAN may initiate into management and server VLANs (asymmetric isolation) |
-| NET-06 | MED | Confirmed | Config-backup credential can export all firewall secrets, including wildcard TLS key |
-| HOST-01 | MED | Confirmed | Password-based root SSH enabled on four hosts |
-| F-007 | MED | Confirmed | NFS exports use `no_root_squash` with UID-based auth |
-| K8S-02 | MED | Confirmed | No Kubernetes network policies (flat pod network) |
-| K8S-03 | MED | Confirmed | No Pod Security Admission on workload namespaces |
-| K8S-04 | MED | Low | Kubernetes secrets likely not encrypted at rest |
-| AI-01 | MED | Confirmed | LLM inference/router endpoint unauthenticated on the LAN |
-| F-004 | MED | Suspected | Unidentified host exposing X11 and FTPS |
-| HOST-02 | LOW | Confirmed | No brute-force/lockout protection (fail2ban inactive) anywhere |
-| HOST-03 | LOW | Confirmed | Pending security updates across hosts |
-| HOST-04 | LOW | Probable | `NOPASSWD` sudo entries to review |
-| VIRT-04..06 | LOW | Confirmed | No fail2ban; container nesting features; corosync authkey world-readable |
-| NET-02/04/05 | LOW | Confirmed | GUI on all interfaces; non-enforcing egress allowlist; appliances on mgmt VLAN |
-| K8S-05/06 | LOW | Confirmed | A dashboard over plaintext HTTP; default SA token automount |
-| F-008 | LOW | Confirmed | Storage encryption at rest disabled |
-| NET-03 | INFO | Confirmed | Default SNMP community present in config (daemon not running) |
-| VIRT-07/08, AI-02 | INFO | Confirmed | Non-expiring read-only token; leftover install media; a dashboard anon view |
+| ID | Sev | Conf | Status | Finding |
+|---|---|---|---|---|
+| F-001 | HIGH | Confirmed | Planned Remediation | Untrusted IoT/printer/mobile devices share Layer 2 with the management VLAN |
+| F-003 | HIGH | Confirmed | Open | Admin workstation exposes cleartext FTP, end-of-life SMB, and NFS on that segment |
+| F-006 | HIGH | Confirmed | Planned Remediation | Unencrypted SSH keys granting cluster-wide root and commit signing |
+| K8S-01 | HIGH | Confirmed | Planned Remediation | Private container registry is anonymous (no authentication) |
+| VIRT-01 | MED | Confirmed | Planned Remediation | Hypervisor datacenter/node firewall fully disabled |
+| VIRT-02 | MED | Confirmed | Mitigated | Hypervisor management API bound to all interfaces |
+| VIRT-03 | MED | Confirmed | Planned Remediation | Sole cluster admin is a shared superuser with no 2FA |
+| NET-01 | MED | Probable | Fixed | OOB/BMC VLAN may initiate into management and server VLANs (asymmetric isolation) |
+| NET-06 | MED | Confirmed | Planned Remediation | Config-backup credential can export all firewall secrets, including wildcard TLS key |
+| HOST-01 | MED | Confirmed | Mitigated | Password-based root SSH enabled on four hosts |
+| F-007 | MED | Confirmed | Planned Remediation | NFS exports use `no_root_squash` with UID-based auth |
+| K8S-02 | MED | Confirmed | Planned Remediation | No Kubernetes network policies (flat pod network) |
+| K8S-03 | MED | Confirmed | Open | No Pod Security Admission on workload namespaces |
+| K8S-04 | MED | Low | Open | Kubernetes secrets likely not encrypted at rest |
+| AI-01 | MED | Confirmed | Mitigated | LLM inference/router endpoint unauthenticated on the LAN |
+| F-004 | MED | Suspected | Open | Unidentified host exposing X11 and FTPS |
+| HOST-02 | LOW | Confirmed | Mitigated | No brute-force/lockout protection (fail2ban inactive) anywhere |
+| HOST-03 | LOW | Confirmed | Open | Pending security updates across hosts |
+| HOST-04 | LOW | Probable | Mitigated | `NOPASSWD` sudo entries to review |
+| VIRT-04..06 | LOW | Confirmed | Open | No fail2ban; container nesting features; corosync authkey world-readable |
+| NET-04 | LOW | Confirmed | Accepted Risk | Egress allowlist deliberately left non-enforcing pending a full observation cycle |
+| NET-02/05 | LOW | Confirmed | Open | Management GUI on all interfaces; appliances on the management VLAN |
+| K8S-05/06 | LOW | Confirmed | Open | A dashboard over plaintext HTTP; default SA token automount |
+| F-008 | LOW | Confirmed | Planned Remediation | Storage encryption at rest disabled |
+| NET-03 | INFO | Confirmed | Open | Default SNMP community present in config (daemon not running) |
+| VIRT-07/08, AI-02 | INFO | Confirmed | Open | Non-expiring read-only token; leftover install media; a dashboard anon view |
 
-### HIGH-severity detail
+**Status legend.** `Fixed` verified remediated and re-checked · `Mitigated` materially reduced,
+residual work remains · `Planned Remediation` scheduled with an owner and a defined change ·
+`Accepted Risk` deliberately retained with a recorded rationale · `Open` no remediation started ·
+`Historical` no longer applicable to the current architecture.
 
-**F-001, untrusted devices on the management VLAN.** The firewall's ARP table and DHCP leases
-show several non-infrastructure devices holding management-VLAN addresses: multiple cloud smart
-plugs, a voice assistant, a network printer, and a personal mobile device. Because same-VLAN
-traffic is not filtered by the firewall (which governs inter-VLAN only), these devices have
-direct Layer-2 reach to the hypervisor management plane, the core switch, and the cluster
-heartbeat. Root cause is Layer-2 placement, which bypasses an otherwise-correct Layer-3
-segmentation design.
+Status is tracked in a private remediation register and reflected here **as of 2026-08-03**. The
+assessment itself was performed 2026-07-13. Findings are never closed on prose: `Fixed` means the
+change was applied *and* independently re-verified on the affected systems. Where confidence was
+`Suspected` or `Probable`, that is stated rather than rounded up.
 
-**F-003, legacy exposed services on the admin workstation.** The administrator workstation
-(`WORKSTATION`), multi-homed on the management VLAN, runs cleartext FTP, an end-of-life SMB
-implementation, NFS, and a web administration console, all reachable on the segment that F-001
-shows also carries untrusted devices.
+### Analysis approach
 
-**F-006, unencrypted cluster-root SSH keys.** The workstation holds SSH private keys with no
-passphrase; one authenticates as root across the whole cluster and also serves as the
-commit-signing key. File permissions are correct, but there is no second factor on the key
-material itself.
+Findings were analysed in combination rather than in isolation, because a set of individually
+moderate misconfigurations can compose into a single high-consequence path. Four such chains were
+identified and used to drive remediation sequencing.
 
-**K8S-01, anonymous private container registry.** The internal registry presents TLS but no
-authentication challenge; unauthenticated clients can enumerate and pull images. Because cluster
-nodes trust this registry, overwriting a tag yields cluster-wide code execution. (Read confirmed;
-write inferred, as writing was out of scope.)
+The dominant pattern was **Layer-2 placement undermining an otherwise-correct Layer-3
+segmentation design**: the routed policy was sound, but device placement let untrusted equipment
+share a broadcast domain with infrastructure, so the firewall never saw the traffic it would have
+filtered. Two further patterns recurred: **credential blast radius**, where a single unencrypted
+key authenticated far more than it needed to, and **implicit trust between components**, where one
+system accepted artifacts from another without authenticating them.
 
-## Attack chains
+Remediation was therefore ordered by **which fix breaks the most chains**, not by raw severity
+ranking. That is why the roadmap below leads with segmentation and credential scope rather than
+with the highest individual CVSS-style score.
 
-Findings are most meaningful in combination. Four chains dominate the risk profile.
-
-1. **IoT to cluster root (primary chain, configuration only, no exploit required).** An untrusted
-   IoT device or the network printer sits on the management VLAN (F-001). From there it reaches
-   the administrator workstation's cleartext FTP, end-of-life SMB, and NFS services (F-003). Local
-   read access on that workstation yields an unencrypted SSH private key granting root across the
-   entire cluster, which also signs commits (F-006). A twenty-dollar smart plug is thus three
-   configuration steps from full cluster compromise.
-2. **Service guest to hypervisor.** The hypervisor host firewall is fully disabled (VIRT-01) and
-   the management API listens on all interfaces (VIRT-02), so a compromised service container has
-   an unfiltered path to the node management port and SSH, where several hosts still permit
-   password-based root login (HOST-01) with no brute-force protection (HOST-02).
-3. **Supply chain.** The private container registry requires no authentication (K8S-01). Because
-   the cluster trusts it, an attacker who can reach it on the LAN can overwrite an image tag and
-   achieve code execution across the cluster.
-4. **Workstation to edge secrets.** The unencrypted workstation key (F-006) plus the firewall
-   config-backup credential stored there (NET-06) expose the wildcard TLS private key and full
-   firewall configuration.
+Specific exploitation paths, affected hosts, and step-by-step chain walkthroughs are documented in
+the private edition and are deliberately omitted here while remediation is in progress. This
+public edition is intended to demonstrate assessment methodology and engineering judgement, not to
+provide a targeting guide for a live estate.
 
 ## Positive controls confirmed
 
