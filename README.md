@@ -54,7 +54,7 @@ coverage gaps, and a tiered remediation roadmap.
 | Classification | Public: identifiers generalized, all secrets and addresses redacted |
 | Date | 2026-07-13 |
 
-**Headline.** Single inbound forward (WAN 443 to NPM); no other Internet-exposed services.
+**Headline.** Single inbound forward (WAN 443 to NPM); no other Internet-exposed services. As of 2026-12-05, no critical, Internet-exploitable exposure was identified; the OPNsense edge drops unsolicited IPv4 packets carrying IP options (CVE-2026-98432 path), and internal hosts remain on a vulnerable kernel pending the LKN-010 rollout.
 The risk is internal: four HIGH-severity findings that chain together. Each finding
 carries a lifecycle status below, so a reader can see what has since been remediated, what is
 scheduled, and what remains open.
@@ -125,6 +125,7 @@ provide a targeting guide for a live estate.
 ## Positive controls confirmed
 
 - Single inbound forward (WAN 443 to NPM); no other Internet-exposed services
+- As of 2026-12-05, no critical, Internet-exploitable exposure was identified; the OPNsense edge drops unsolicited IPv4 packets carrying IP options (CVE-2026-98432 path), and internal hosts remain on a vulnerable kernel pending the LKN-010 rollout.
 - Enforced inter-VLAN Layer-3 segmentation
 - Authenticated and encrypted cluster heartbeat
 - All containers unprivileged with no host-path mounts
