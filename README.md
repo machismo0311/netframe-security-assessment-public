@@ -54,8 +54,8 @@ coverage gaps, and a tiered remediation roadmap.
 | Classification | Public: identifiers generalized, all secrets and addresses redacted |
 | Date | 2026-07-13 |
 
-**Headline.** Single inbound forward (WAN 443 to NPM), no other Internet-exposed services, and no critical, Internet-exploitable exposure was
-identified. The risk is internal: four HIGH-severity findings that chain together. Each finding
+**Headline.** Single inbound forward (WAN 443 to NPM); no other Internet-exposed services.
+The risk is internal: four HIGH-severity findings that chain together. Each finding
 carries a lifecycle status below, so a reader can see what has since been remediated, what is
 scheduled, and what remains open.
 
