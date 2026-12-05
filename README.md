@@ -17,7 +17,7 @@ security-assessment methodology and reporting, not as an operational document.
 - **Honest coverage gaps**: the report states what was *not* tested (for example, detection
   efficacy was reasoned from configuration rather than proven by triggering alerts).
 - **Confirmed positive controls**: what is already done right (default-deny inter-VLAN
-  segmentation, out-of-band BMC isolation, key-only SSH, a single inbound forward (WAN 443 to NPM) with no other Internet-exposed services, a fleet SIEM).
+  segmentation, out-of-band BMC isolation, key-only SSH, a fleet SIEM). Known limitation: two Internet-reachable services (a single inbound forward, WAN 443 to NPM, publishing the VPN control plane, and one key-gated SSH tunnel to the research node; identity gate planned).
 - **A prioritized remediation roadmap** (break-the-chain items first, then blast-radius
   reduction, then hardening).
 
@@ -54,7 +54,7 @@ coverage gaps, and a tiered remediation roadmap.
 | Classification | Public: identifiers generalized, all secrets and addresses redacted |
 | Date | 2026-07-13 |
 
-**Headline.** Single inbound forward (WAN 443 to NPM); no other Internet-exposed services. As of 2026-12-05, no critical, Internet-exploitable exposure was identified; the OPNsense edge drops unsolicited IPv4 packets carrying IP options (CVE-2026-98432 path), and internal hosts remain on a vulnerable kernel pending the LKN-010 rollout.
+**Headline.** Two Internet-reachable services as of 2026-12-05: a single inbound forward (WAN 443 to NPM) that publishes the VPN control plane, and one outbound Cloudflare Tunnel that carries SSH to the QuarkyLab research node, gated by SSH keys only. An identity gate (Cloudflare Access) in front of the SSH endpoint is planned and tracked as LKN-007. No other Internet-exposed services were identified in the records. As of 2026-12-05, no critical, Internet-exploitable exposure was identified; the OPNsense edge drops unsolicited IPv4 packets carrying IP options (CVE-2026-98432 path), and internal hosts remain on a vulnerable kernel pending the LKN-010 rollout.
 The risk is internal: four HIGH-severity findings that chain together. Each finding
 carries a lifecycle status below, so a reader can see what has since been remediated, what is
 scheduled, and what remains open.
@@ -124,7 +124,6 @@ provide a targeting guide for a live estate.
 
 ## Positive controls confirmed
 
-- Single inbound forward (WAN 443 to NPM); no other Internet-exposed services
 - As of 2026-12-05, no critical, Internet-exploitable exposure was identified; the OPNsense edge drops unsolicited IPv4 packets carrying IP options (CVE-2026-98432 path), and internal hosts remain on a vulnerable kernel pending the LKN-010 rollout.
 - Enforced inter-VLAN Layer-3 segmentation
 - Authenticated and encrypted cluster heartbeat
@@ -133,6 +132,10 @@ provide a targeting guide for a live estate.
 - Grade-A TLS on all inspected services
 - Good secret-file permissions and no hardcoded secrets in scripts or shell history
 - A working SIEM and a mature alerting pipeline (including backup and quorum dead-man switches)
+
+## Known limitations
+
+- Two Internet-reachable services: a single inbound forward (WAN 443 to NPM) publishing the VPN control plane, and one key-gated SSH tunnel to the research node (identity gate planned, LKN-007)
 
 ## What was NOT tested
 
