@@ -17,7 +17,7 @@ security-assessment methodology and reporting, not as an operational document.
 - **Honest coverage gaps**: the report states what was *not* tested (for example, detection
   efficacy was reasoned from configuration rather than proven by triggering alerts).
 - **Confirmed positive controls**: what is already done right (default-deny inter-VLAN
-  segmentation, out-of-band BMC isolation, key-only SSH, no inbound exposure, a fleet SIEM).
+  segmentation, out-of-band BMC isolation, key-only SSH, a single inbound forward (WAN 443 to NPM) with no other Internet-exposed services, a fleet SIEM).
 - **A prioritized remediation roadmap** (break-the-chain items first, then blast-radius
   reduction, then hardening).
 
@@ -54,7 +54,7 @@ coverage gaps, and a tiered remediation roadmap.
 | Classification | Public: identifiers generalized, all secrets and addresses redacted |
 | Date | 2026-07-13 |
 
-**Headline.** No inbound Internet exposure and no critical, Internet-exploitable exposure was
+**Headline.** Single inbound forward (WAN 443 to NPM), no other Internet-exposed services, and no critical, Internet-exploitable exposure was
 identified. The risk is internal: four HIGH-severity findings that chain together. Each finding
 carries a lifecycle status below, so a reader can see what has since been remediated, what is
 scheduled, and what remains open.
@@ -124,7 +124,7 @@ provide a targeting guide for a live estate.
 
 ## Positive controls confirmed
 
-- No inbound Internet exposure (no port-forwards; edge via an authenticated tunnel)
+- Single inbound forward (WAN 443 to NPM); no other Internet-exposed services
 - Enforced inter-VLAN Layer-3 segmentation
 - Authenticated and encrypted cluster heartbeat
 - All containers unprivileged with no host-path mounts
